@@ -1,0 +1,38 @@
+name: Run pycharm_latest on Push
+
+on:
+  push:
+    branches:
+      - main # Or other branches you want to trigger on
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  run_script:
+    runs-on: ubuntu-latest # Or other desired runner environment
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9' # Specify your desired Python version
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+
+    - name: Run Python script
+      run: python .github/scripts/pycharm_latest.py
+      env:
+        VAR_TOKEN: ${{ secrets.VAR_TOKEN }}
+        VAR_REPOSITORY: ${{ secrets.VAR_REPOSITORY }}
+
+    - name: Verify that the variable was set
+      run: |
+        echo $VAR_URL_PYCHARM_LATEST_LINUX_LINK
+      env:
+        VAR_URL_PYCHARM_LATEST_LINUX_LINK: ${{ vars.VAR_URL_PYCHARM_LATEST_LINUX_LINK }}

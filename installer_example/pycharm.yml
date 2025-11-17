@@ -1,0 +1,5 @@
+url: ${VAR_URL_PYCHARM_LATEST_LINUX_LINK}
+install_script:
+  path: ../scripts/pycharm_install.sh
+uninstall_script:
+  path: ../scripts/pycharm_uninstall.sh
